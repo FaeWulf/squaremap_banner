@@ -41,6 +41,13 @@ The mod provides a JSON configuration file with the following options:
 - **squaremap.banner.use**: Permission required for players to use the features provided by the mod.
 - If no permission manager mod is installed, then only players with permission at least the config file level (`permission_level`, defaults to 1) and above can use the mod.
 
+## 🛠️Development
+
+`./gradlew runServer` (or `runClient`) starts Minecraft with this mod and squaremap installed: Gradle downloads the
+squaremap Fabric build from Modrinth automatically. Its version is the Modrinth version ID in `squaremap_mod_version`
+in `gradle.properties` (squaremap reuses version numbers across loaders, so the ID makes sure the Fabric build is
+used). squaremap's map is then served on http://localhost:8080.
+
 ## 👍Support and Feedback
 
 If you encounter any issues or have suggestions for improvement, please feel free to submit an issue on the GitHub

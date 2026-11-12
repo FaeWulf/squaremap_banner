@@ -17,6 +17,19 @@ repositories {
     // See https://docs.gradle.org/current/userguide/declaring_repositories.html
     // for more information about repositories.
     mavenCentral()
+
+    // Modrinth's Maven repository, only used to fetch mods for the dev runs (runServer / runClient).
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 loom {
@@ -39,6 +52,9 @@ dependencies {
 
     //squaremap api
     compileOnly "xyz.jpenilla:squaremap-api:${project.squaremap_api_version}"
+
+    //squaremap mod itself, downloaded from Modrinth so runServer / runClient start with it installed
+    localRuntime "maven.modrinth:squaremap:${project.squaremap_mod_version}"
 
     //permission handler
     include(implementation("me.lucko:fabric-permissions-api:${project.permissions_api_version}"))
