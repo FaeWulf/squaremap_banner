@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.16-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
 }
 
@@ -38,10 +38,10 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     //squaremap api
-    compileOnly "xyz.jpenilla:squaremap-api:1.3.13"
+    compileOnly "xyz.jpenilla:squaremap-api:${project.squaremap_api_version}"
 
     //permission handler
-    include(implementation('me.lucko:fabric-permissions-api:0.7.0'))
+    include(implementation("me.lucko:fabric-permissions-api:${project.permissions_api_version}"))
 
     //config handler
     implementation 'com.google.code.gson:gson:2.8.9'

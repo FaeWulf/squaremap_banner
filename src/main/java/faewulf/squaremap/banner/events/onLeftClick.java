@@ -4,6 +4,7 @@ import faewulf.squaremap.banner.utils.bannerManager;
 import faewulf.squaremap.banner.utils.bannerRegister;
 import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Items;
 
@@ -13,7 +14,7 @@ public class onLeftClick {
     public static void load() {
         AttackBlockCallback.EVENT.register(((player, world, hand, pos, direction) -> {
 
-            if (!Permissions.check(player, faewulf.squaremap.banner.dataType.Permissions.USE, modConfigs.permissionLevel))
+            if (!Permissions.check(player, faewulf.squaremap.banner.dataType.Permissions.USE, PermissionLevel.byId(modConfigs.permissionLevel)))
                 return InteractionResult.PASS;
 
             if (!world.isClientSide()) {
